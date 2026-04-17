@@ -22,11 +22,11 @@ export function ProfileStage() {
   };
 
   const handleSave = () => {
-    if (!formData.resume || formData.resume.length < 60) {
-      alert("Resume must be at least 60 characters long.");
-      return;
-    }
     setProfile(formData as UserProfile);
+    // Move to next stage if we have a resume, otherwise just save
+    if (!formData.resume || formData.resume.length < 60) {
+      console.warn("Resume is empty or too short.");
+    }
   };
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
