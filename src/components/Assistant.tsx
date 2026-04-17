@@ -49,10 +49,23 @@ You are the CareerOS Assistant, a specific honest career advisor helping this us
 
       // We'll just pass the latest user message + context for simplicity in this demo.
       // In production, we'd pass the full chat history array to `ai.chats`.
-      const response = await ai.models.generateContent({
-        model: 'gemini-2.5-flash',
-        contents: `SYSTEM: ${context}\n\nUSER: ${userMsg}`,
-      });
+      let response;
+      try {
+        response = await ai.models.generateContent({
+          model: 'gemini-2.5-flash',
+          contents: `SYSTEM: ${context}\n\nUSER: ${userMsg}`,
+        });
+      } catch (err: any) {
+        if (err?.message?.includes('503') || err?.message?.includes('high demand') || err?.status === 503 || err?.status === 'UNAVAILABLE') {
+          console.warn("2.5-flash unavailable, falling back to 2.0-flash...");
+          response = await ai.models.generateContent({
+            model: 'gemini-2.0-flash',
+            contents: `SYSTEM: ${context}\n\nUSER: ${userMsg}`,
+          });
+        } else {
+          throw err;
+        }
+      }
 
       if (response.text !== undefined) {
           addChatMessage({

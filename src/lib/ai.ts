@@ -9,10 +9,23 @@ export async function aiText(prompt: string, sysContext: string): Promise<string
   }
 
   const ai = new GoogleGenAI({ apiKey });
-  const response = await ai.models.generateContent({
-    model: 'gemini-2.5-flash',
-    contents: `SYSTEM: ${sysContext}\n\nUSER: ${prompt}`,
-  });
+  let response;
+  try {
+    response = await ai.models.generateContent({
+      model: 'gemini-2.5-flash',
+      contents: `SYSTEM: ${sysContext}\n\nUSER: ${prompt}`,
+    });
+  } catch (err: any) {
+    if (err?.message?.includes('503') || err?.message?.includes('high demand') || err?.status === 503 || err?.status === 'UNAVAILABLE') {
+      console.warn("2.5-flash unavailable, falling back to 2.0-flash...");
+      response = await ai.models.generateContent({
+        model: 'gemini-2.0-flash',
+        contents: `SYSTEM: ${sysContext}\n\nUSER: ${prompt}`,
+      });
+    } else {
+      throw err;
+    }
+  }
 
   return response.text || '';
 }
@@ -25,10 +38,23 @@ export async function aiJSON<T>(prompt: string, sysContext: string): Promise<T> 
   }
 
   const ai = new GoogleGenAI({ apiKey });
-  const response = await ai.models.generateContent({
-    model: 'gemini-2.5-flash',
-    contents: `SYSTEM: ${sysContext}\n\nUSER: ${prompt}\n\nRESPOND ONLY WITH VALID JSON. NO MARKDOWN FENCES.`,
-  });
+  let response;
+  try {
+    response = await ai.models.generateContent({
+      model: 'gemini-2.5-flash',
+      contents: `SYSTEM: ${sysContext}\n\nUSER: ${prompt}\n\nRESPOND ONLY WITH VALID JSON. NO MARKDOWN FENCES.`,
+    });
+  } catch (err: any) {
+    if (err?.message?.includes('503') || err?.message?.includes('high demand') || err?.status === 503 || err?.status === 'UNAVAILABLE') {
+      console.warn("2.5-flash unavailable, falling back to 2.0-flash...");
+      response = await ai.models.generateContent({
+        model: 'gemini-2.0-flash',
+        contents: `SYSTEM: ${sysContext}\n\nUSER: ${prompt}\n\nRESPOND ONLY WITH VALID JSON. NO MARKDOWN FENCES.`,
+      });
+    } else {
+      throw err;
+    }
+  }
 
   let raw = response.text || '{}';
   // Strip markdown fences if Gemini added them despite instructions
