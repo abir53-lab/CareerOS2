@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #f4f7f5;
+  --color-white: #ffffff;
+  --color-green: #0d9f6e;
+  --color-green-dark: #087a54;
+  --color-green-light: #10b87e;
+  --color-green-bg: #e6f7f0;
+  --color-text: #0a1f13;
+  --color-text2: #3d5946;
+  --color-text3: #7a9c84;
+  --color-amber: #c07c1a;
+  --color-red: #c0392b;
+  --color-blue: #1a5a9a;
+  
+  --font-sora: 'Helvetica Neue', Arial, sans-serif;
+  --font-dm: 'Inter', -apple-system, sans-serif;
+  --font-mono: monospace;
+}
+
+body {
+  font-family: var(--font-dm);
+  background-color: var(--color-bg);
+  background-image: radial-gradient(#d1d8d4 0.5px, transparent 0.5px);
+  background-size: 20px 20px;
+  color: var(--color-text);
+  overflow-x: hidden;
+  margin: 0;
+}
+
+h1, h2, h3, h4, h5, h6, .font-heading {
+  font-family: var(--font-sora);
+  letter-spacing: -0.04em;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.card {
+  background-color: var(--color-white);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(10, 31, 19, 0.05);
+  transition: box-shadow 0.2s ease-in-out;
+}
+.card:hover {
+  box-shadow: 0 14px 40px rgba(10, 31, 19, 0.08); /* slightly elevated */
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(0,0,0,0.1);
+  border-radius: 10px;
+}
+
