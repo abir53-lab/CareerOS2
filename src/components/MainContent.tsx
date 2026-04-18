@@ -1,4 +1,5 @@
 import { useStore } from '../store/useStore';
+import { Menu } from 'lucide-react';
 // Placeholders for now, will implement shortly
 import { ProfileStage } from './stages/ProfileStage';
 import { JDStage } from './stages/JDStage';
@@ -29,7 +30,7 @@ const PROGRESS_MAP: Record<string, number> = {
 };
 
 export function MainContent() {
-  const { currentStage } = useStore();
+  const { currentStage, setMobileSidebarOpen } = useStore();
 
   const progress = PROGRESS_MAP[currentStage] || 0;
 
@@ -43,7 +44,20 @@ export function MainContent() {
         />
       </div>
 
-      <div className="flex-1 overflow-y-auto px-10 py-12 relative z-10 custom-scrollbar">
+      {/* Mobile Top Header (only visible on mobile) */}
+      <div className="md:hidden flex items-center justify-between px-4 py-3 border-b border-gray-100 bg-white/80 backdrop-blur-md z-10 w-[calc(100%-48px)]">
+        <div className="flex items-center gap-3">
+          <button 
+            onClick={() => setMobileSidebarOpen(true)}
+            className="p-1.5 -ml-1.5 hover:bg-green/10 rounded-lg text-text transition-colors"
+          >
+            <Menu size={22} />
+          </button>
+          <span className="font-heading font-extrabold text-green-dark">CareerOS</span>
+        </div>
+      </div>
+
+      <div className="flex-1 overflow-y-auto px-4 md:px-10 py-6 md:py-12 relative z-0 custom-scrollbar pr-14 md:pr-10">
         {currentStage === '00' && <ProfileStage />}
         {currentStage === '01' && <JDStage />}
         {currentStage === '02' && <GateStage />}

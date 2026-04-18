@@ -81,7 +81,7 @@ export function ProfileStage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Personal Details */}
         <div className="card p-6 col-span-2 md:col-span-1">
           <div className="flex items-center gap-2 mb-4">
@@ -91,15 +91,15 @@ export function ProfileStage() {
           <div className="space-y-3">
             <input placeholder="Full Name" value={formData.name || ''} onChange={e => handleChange('name', e.target.value)} className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" />
             <input placeholder="Current Title" value={formData.role || ''} onChange={e => handleChange('role', e.target.value)} className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" />
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <input placeholder="Location" value={formData.loc || ''} onChange={e => handleChange('loc', e.target.value)} className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" />
               <input placeholder="Years Exp." type="number" value={formData.exp || ''} onChange={e => handleChange('exp', e.target.value)} className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" />
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <input placeholder="Email" value={formData.email || ''} onChange={e => handleChange('email', e.target.value)} className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" />
               <input placeholder="Phone" value={formData.phone || ''} onChange={e => handleChange('phone', e.target.value)} className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" />
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <input placeholder="LinkedIn URL" value={formData.li || ''} onChange={e => handleChange('li', e.target.value)} className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" />
               <input placeholder="XING URL" value={formData.xing || ''} onChange={e => handleChange('xing', e.target.value)} className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" />
             </div>
@@ -146,7 +146,7 @@ export function ProfileStage() {
             <Zap size={18} className="text-green" />
             <h2 className="font-heading font-bold">Skills, Tools & Industries</h2>
           </div>
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label className="text-[10px] font-bold text-text3 uppercase mb-1 block">Core Skills</label>
               <textarea value={formData.skills || ''} onChange={e => handleChange('skills', e.target.value)} className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm h-24" placeholder="e.g. Strategic Planning, Team Leadership..." />
@@ -179,7 +179,7 @@ export function ProfileStage() {
                 <option value="Consultant Advisor">Consultant / Advisor</option>
               </select>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="text-[10px] font-bold text-text3 uppercase mb-1 block">UAE Target (AED/mo)</label>
                 <input type="number" value={formData.sal_uae || ''} onChange={e => handleChange('sal_uae', e.target.value)} className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" placeholder="40000" />
@@ -199,7 +199,7 @@ export function ProfileStage() {
             <h2 className="font-heading font-bold">Germany Specific Details</h2>
           </div>
           <div className="space-y-4">
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="text-[10px] font-bold text-text3 uppercase mb-1 block">Nationality</label>
                 <input placeholder="e.g. Indian, British" value={formData.nat || ''} onChange={e => handleChange('nat', e.target.value)} className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" />

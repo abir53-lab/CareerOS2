@@ -108,6 +108,7 @@ export interface AppState {
   trackerApps: ApplicationRecord[];
   chatHistory: ChatMessage[];
   isAssistantOpen: boolean;
+  isMobileSidebarOpen: boolean;
   
   // Actions
   setCurrentStage: (stage: StageId) => void;
@@ -123,6 +124,7 @@ export interface AppState {
   updateAppStatus: (id: string, status: ApplicationRecord['status']) => void;
   addChatMessage: (msg: ChatMessage) => void;
   toggleAssistant: () => void;
+  setMobileSidebarOpen: (isOpen: boolean) => void;
 }
 
 export const useStore = create<AppState>()(
@@ -144,8 +146,9 @@ export const useStore = create<AppState>()(
       trackerApps: [],
       chatHistory: [{ id: 'init', role: 'assistant', content: 'Welcome to CareerOS. Please complete your profile to get started.' }],
       isAssistantOpen: true,
+      isMobileSidebarOpen: false,
 
-      setCurrentStage: (stage) => set({ currentStage: stage }),
+      setCurrentStage: (stage) => set({ currentStage: stage, isMobileSidebarOpen: false }), // Close sidebar on nav in mobile
       setProfile: (profile) => set((state) => ({ 
         profile, 
         unlockedStages: Array.from(new Set([...state.unlockedStages, '01'])) 
@@ -186,6 +189,7 @@ export const useStore = create<AppState>()(
         chatHistory: [...state.chatHistory, msg]
       })),
       toggleAssistant: () => set((state) => ({ isAssistantOpen: !state.isAssistantOpen })),
+      setMobileSidebarOpen: (isOpen) => set({ isMobileSidebarOpen: isOpen }),
     }),
     {
       name: 'careeros-storage',
